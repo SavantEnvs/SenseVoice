@@ -1,0 +1,9 @@
+project: savantenvs/SenseVoice
+target: fuzz_vad_stream
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_vad_stream/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_vad_stream
+    libfuzzer: true
+    timeout: 10

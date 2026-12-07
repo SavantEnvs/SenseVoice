@@ -1,0 +1,9 @@
+project: savantenvs/SenseVoice
+target: fuzz_sensevoice_fbank
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_sensevoice_fbank/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_sensevoice_fbank
+    libfuzzer: true
+    timeout: 10

@@ -1,0 +1,12 @@
+project: savantenvs/SenseVoice
+target: fuzz_vad_gguf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_vad_gguf/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_vad_gguf
+    libfuzzer: true
+    # The only seed (the real fsmn-vad.gguf) is 1,720,512 bytes; libFuzzer otherwise caps inputs at
+    # 1 MiB and truncates the seed, so the model never parses past gguf_init_from_file.
+    max_length: 2097152
+    timeout: 10
